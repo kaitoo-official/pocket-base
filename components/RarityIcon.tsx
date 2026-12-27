@@ -26,12 +26,17 @@ export function RarityIcon({
     );
   }
 
+  // next/imageは指定したwidthの1倍・2倍の画像を取りに行く。元画像の実寸(数百〜1000px超)を渡すと
+  // 小さなアイコンのために大きな画像を変換・配信してしまうので、最大の表示高さ(36px = max-h-9)に
+  // 合わせて渡す。これより大きく表示する場所を追加する時は、この値も大きくする
+  const displayHeight = 36;
+
   return (
     <Image
       src={image.src}
       alt=""
-      width={image.width}
-      height={image.height}
+      width={Math.round((displayHeight * image.width) / image.height)}
+      height={displayHeight}
       className={`w-auto shrink-0 object-contain ${className}`}
     />
   );

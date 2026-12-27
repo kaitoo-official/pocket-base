@@ -54,21 +54,21 @@ export interface RarityImage {
 // レアリティのバッジ画像(ダイヤ・星は個数分の記号がまとめて描かれた1枚の画像)。
 // 元画像の余白をトリミング済みなので、幅と高さの比率がレアリティごとに異なる。
 const RARITY_IMAGES: Record<string, RarityImage> = {
-  "◊": { src: "/images/rarity/diamond1.png", width: 819, height: 819 },
-  "◊◊": { src: "/images/rarity/diamond2.png", width: 869, height: 869 },
-  "◊◊◊": { src: "/images/rarity/diamond3.png", width: 1070, height: 1070 },
-  "◊◊◊◊": { src: "/images/rarity/diamond4.png", width: 1152, height: 1152 },
-  "☆": { src: "/images/rarity/star1.png", width: 787, height: 787 },
-  "☆☆": { src: "/images/rarity/star2.png", width: 864, height: 864 },
-  "☆☆☆": { src: "/images/rarity/star3.png", width: 1174, height: 1174 },
-  "Crown Rare": { src: "/images/rarity/crown.png", width: 895, height: 895 },
-  Promo: { src: "/images/rarity/promo.png", width: 1254, height: 1254 },
+  "◊": { src: "/images/rarity/diamond1.png", width: 567, height: 745 },
+  "◊◊": { src: "/images/rarity/diamond2.png", width: 791, height: 459 },
+  "◊◊◊": { src: "/images/rarity/diamond3.png", width: 974, height: 370 },
+  "◊◊◊◊": { src: "/images/rarity/diamond4.png", width: 1048, height: 286 },
+  "☆": { src: "/images/rarity/star1.png", width: 717, height: 673 },
+  "☆☆": { src: "/images/rarity/star2.png", width: 786, height: 347 },
+  "☆☆☆": { src: "/images/rarity/star3.png", width: 1068, height: 326 },
+  "Crown Rare": { src: "/images/rarity/crown.png", width: 815, height: 576 },
+  Promo: { src: "/images/rarity/promo.png", width: 1054, height: 859 },
 };
 
 // 色違い(shiny)版の☆・☆☆だけ、専用の虹色バッジ画像に差し替える
 const SHINY_RARITY_IMAGES: Record<string, RarityImage> = {
-  "☆": { src: "/images/rarity/shiny1.png", width: 787, height: 787 },
-  "☆☆": { src: "/images/rarity/shiny2.png", width: 1047, height: 1047 },
+  "☆": { src: "/images/rarity/shiny1.png", width: 684, height: 717 },
+  "☆☆": { src: "/images/rarity/shiny2.png", width: 953, height: 447 },
 };
 
 /** レアリティのバッジ画像を返す。未知のレアリティ等、専用画像が無い場合はundefined */

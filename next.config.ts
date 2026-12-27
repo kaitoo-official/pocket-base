@@ -55,6 +55,16 @@ const nextConfig: NextConfig = {
     ]);
   },
   images: {
+    // Vercelの画像最適化は「変換した回数」と「キャッシュに書いた回数」で課金される。
+    // 回数を抑えるための設定(詳しくは operations/COST_GUARDRAILS.md)。
+    //
+    // 変換した画像を使い回す期間(31日)。指定しないと4時間で期限切れになり、同じ画像を何度も変換し直す。
+    // 同じURLのまま元画像が差し替わった場合は、最大31日古い画像が表示される
+    minimumCacheTTL: 2678400,
+    // 作る横幅の種類。元画像はカードが367px、パックが最大680pxで、それより大きく指定しても
+    // 同じ画像ができるだけなので、上限を640にする
+    deviceSizes: [640],
+    imageSizes: [64, 128, 256],
     // カード画像・パック画像はGitHub(raw.githubusercontent.com)から配信されているため、
     // このドメインの画像だけをNext.jsのImageコンポーネントで扱えるように許可する。
     remotePatterns: [
