@@ -61,4 +61,6 @@
 - **追記（2026-12-27）**: 上記の`revalidate = 60`は実際には効いていなかった。本番の`/`と`/packs`が
   `Cache-Control: private, no-cache, no-store` / `X-Vercel-Cache: MISS`であることを確認。原因はレイアウトの
   `cookies()`読み取り（日本語/英語の切り替え）。言語をURL内部の`[lang]`に移し、`next.config.ts`のrewritesで
-  Cookieに応じて振り分ける形に修正した（[[COST_GUARDRAILS.md]]参照）。本番反映後のヘッダー確認は未実施
+  Cookieに応じて振り分ける形に修正した（[[COST_GUARDRAILS.md]]参照）。PR #17を本番反映後、2026-12-27に
+  レスポンスヘッダーを確認済み: `/`・`/packs`・`/cards`・`/cards/a1-001`が日本語/英語の両方で
+  `X-Vercel-Cache: HIT`。絞り込み付きの`/cards?type=Fire`は意図どおり動的
