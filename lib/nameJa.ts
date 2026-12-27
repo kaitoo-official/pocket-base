@@ -51,6 +51,8 @@ const PACK_SOURCE_LABELS: Record<string, string> = {
   "Deluxe Pack: Mega": "ハイクラスパック MEGA",
   // デュアルフュージョン(c1)の2つのパック。日本語の攻略サイトの表記(「メガミュウツーXパック」)に合わせる
   "Mega Mewtwo X": "メガミュウツーX",
+  // スペシャルパック(sp1)
+  "First Partners": "はじまりのパートナー",
 };
 
 /**
