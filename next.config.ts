@@ -18,7 +18,9 @@ function languageRewrites() {
     // 検索条件が付いた /cards だけは動的ページへ
     ...CARD_SEARCH_KEYS.map((key) => ({
       source: "/cards",
-      has: [...has, { type: "query" as const, key }],
+      // value無しで書くと、Vercelでは行き先に?type=$typeのような値の差し込みが付き、
+      // 複数選択(?type=a&type=b)が壊れるおそれがあるため、必ずvalueを指定する
+      has: [...has, { type: "query" as const, key, value: ".+" }],
       destination: `/${lang}/cards/search`,
     })),
     {

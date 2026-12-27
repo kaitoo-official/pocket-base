@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PackDetailView } from "@/components/PackDetailView";
 
 // URLは /packs/{packId}?page=N。next.config.tsがこのページに振り分ける。
@@ -19,5 +20,7 @@ export default async function PackDetailNumberedPage({
   params: Promise<{ packId: string; page: string }>;
 }) {
   const { packId, page } = await params;
+  // 内部URLを直接開いた場合の/page/abcなどは、1ページ目の重複を作らず404にする
+  if (!/^\d{1,3}$/.test(page)) notFound();
   return <PackDetailView packId={packId} page={Number(page)} />;
 }
