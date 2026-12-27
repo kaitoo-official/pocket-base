@@ -1,11 +1,14 @@
-import { cookies } from "next/headers";
-import { LANG_COOKIE_NAME, type Lang } from "@/lib/i18n/langTypes";
+import { lang } from "next/root-params";
+import type { Lang } from "@/lib/i18n/langTypes";
 
 export type { Lang };
-export { LANG_COOKIE_NAME };
 
-/** 今のリクエストの表示言語をCookieから読み取る(サーバーコンポーネント専用)。未設定なら日本語 */
+/**
+ * 今表示しているページの言語を返す(サーバーコンポーネント専用)。
+ * 値はURLの先頭 app/[lang] から読む。利用者に見えるURLには/ja・/enは付かず、
+ * next.config.tsのrewritesがCookieを見て振り分けている。
+ * ここでcookies()を読むと全ページが動的レンダリングになりCDNキャッシュが効かなくなるので使わないこと。
+ */
 export async function getLang(): Promise<Lang> {
-  const store = await cookies();
-  return store.get(LANG_COOKIE_NAME)?.value === "en" ? "en" : "ja";
+  return (await lang()) === "en" ? "en" : "ja";
 }

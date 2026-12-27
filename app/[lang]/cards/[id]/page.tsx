@@ -22,10 +22,14 @@ import { AcquisitionSection } from "@/components/AcquisitionSection";
 import { PullRateSection } from "@/components/PullRateSection";
 import { WishlistButton } from "@/components/WishlistButton";
 import { CollectionQuantityControl } from "@/components/CollectionQuantityControl";
-import { BackLink } from "@/components/BackLink";
+import { CardBackLink } from "@/components/CardBackLink";
 import { getLang } from "@/lib/i18n/lang";
 import { getDict } from "@/lib/i18n/dict";
-import { sanitizeReturnPath } from "@/lib/returnPath";
+
+// カードは数千枚あるためビルド時には作らず、最初のアクセスで生成してCDNに残す(次のデプロイまで有効)
+export function generateStaticParams() {
+  return [];
+}
 
 /**
  * 正規URLは常に /cards/{id}。戻り先を表す ?from=... が付いたURLは同じ内容の重複ページなので、
@@ -36,13 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return { alternates: { canonical: `/cards/${id}` } };
 }
 
-export default async function CardDetailPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+export default async function CardDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const card = getCardById(id);
 
@@ -52,11 +50,6 @@ export default async function CardDetailPage({
 
   const lang = await getLang();
   const t = getDict(lang).cardDetail;
-  const query = await searchParams;
-  // 一覧・パック詳細から来た場合はその呼び出し元(検索条件・ページ番号込み)に戻る。
-  // 直接URLを開いた場合など文脈が無い/不正な値の場合は従来通り/cardsに戻す。
-  const backHref = sanitizeReturnPath(query.from, "/cards");
-
   const displayName = getJapaneseName(card, lang) ?? card.name;
   const hasJapaneseName = displayName !== card.name;
   const expansion = getExpansionById(card.setCode);
@@ -65,7 +58,7 @@ export default async function CardDetailPage({
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
-      <BackLink href={backHref}>{t.backToList}</BackLink>
+      <CardBackLink>{t.backToList}</CardBackLink>
 
       <div className="mt-4 grid gap-8 sm:grid-cols-2">
         <div className="relative mx-auto w-full min-w-0 max-w-sm">

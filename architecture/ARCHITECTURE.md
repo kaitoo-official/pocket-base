@@ -108,6 +108,15 @@ CPU使用量超過で一時停止 → 本番サイトが「Deployment Paused」�
 **したがって、Web側（特にVercelの可用性・CPU使用量・Firestoreルール）の変更は、必ずモバイルへの影響も
 考慮した上で行う。** `web-engineer`と`ops-reliability`が密に連携すべき領域である。
 
+## 表示言語（日本語/英語）とキャッシュ
+
+- ページの実体は`app/[lang]/`（`ja` / `en`）にあり、言語ごとに静的生成する。利用者に見えるURLには`/ja`・`/en`は付かない
+- `next.config.ts`のrewritesが`lang` Cookie（`en`なら英語、それ以外は日本語）を見て振り分ける。関数は実行されない
+- サーバーコンポーネントは`getLang()`、クライアントは`useLang()`で言語を読む。現在地の判定は`usePathname()`ではなく
+  `lib/i18n/useAppPathname.ts`を使う
+- 言語切り替え（`components/LanguageToggle.tsx`）はCookieを保存してページを再読み込みする
+- 動的レンダリングは、検索条件が付いた`/cards`（`app/[lang]/cards/search`）だけ
+
 ## データフロー（主な処理の流れ）
 
 1. **カード検索・閲覧**: ユーザー → Next.jsページ（ISR/静的生成中心） → `lib/data.ts`のメモリキャッシュ済みカードデータ → 表示

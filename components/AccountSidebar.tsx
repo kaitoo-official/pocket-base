@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useAppPathname } from "@/lib/i18n/useAppPathname";
 import { LogOut, User as UserIcon, Heart, Layers, LayoutList, ArrowLeftRight } from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { signOutOfGoogle } from "@/lib/auth/googleAuth";
@@ -16,7 +16,7 @@ import { useIsNativeApp } from "@/lib/useIsNativeApp";
  * ログアウトはマイページ本体の下部(MyPageClient)に移動している。
  */
 export function AccountSidebar() {
-  const pathname = usePathname();
+  const pathname = useAppPathname();
   const { isSignedIn } = useAuth();
   const lang = useLang();
   const t = getDict(lang).auth;

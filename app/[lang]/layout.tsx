@@ -10,7 +10,7 @@ import { getLang } from "@/lib/i18n/lang";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { AuthProvider } from "@/lib/auth/AuthProvider";
 import { MigrationGate } from "@/components/MigrationGate";
-import "./globals.css";
+import "../globals.css";
 
 // 開発中に計測データが混ざらないよう、本番ビルドの時だけGA4を読み込む
 const gaId = process.env.NODE_ENV === "production" ? process.env.NEXT_PUBLIC_GA_ID : undefined;
@@ -51,7 +51,12 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
+// 日本語版と英語版をそれぞれ静的に生成する
+export function generateStaticParams() {
+  return [{ lang: "ja" }, { lang: "en" }];
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const lang = await getLang();
 
   return (

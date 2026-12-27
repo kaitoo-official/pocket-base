@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useAppPathname } from "@/lib/i18n/useAppPathname";
 import type { ReactNode } from "react";
 
 /**
@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
  * 紛らわしいので、ページの一番上へスムーズにスクロールする。それ以外は通常のリンクとして動く。
  */
 export function FooterLink({ href, children }: { href: string; children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = useAppPathname();
 
   return (
     <Link

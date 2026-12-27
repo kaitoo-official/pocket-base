@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, ChevronDown } from "lucide-react";
 import { getSortOptions, getDefaultDirection, type SortCriterion, type SortDirection } from "@/lib/sort";
 import { useLang } from "@/lib/i18n/LanguageProvider";
@@ -29,8 +29,6 @@ export function SortSelect({
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -44,11 +42,11 @@ export function SortSelect({
   }, [isOpen]);
 
   function navigateWithSort(nextCriterion: SortCriterion, nextDirection: SortDirection) {
-    const nextParams = new URLSearchParams(searchParams.toString());
+    const nextParams = new URLSearchParams(window.location.search);
     nextParams.set("sort", nextCriterion);
     nextParams.set("dir", nextDirection);
     nextParams.delete("page"); // 並び替えを変えたら1ページ目に戻す
-    router.push(`${pathname}?${nextParams.toString()}`);
+    router.push(`${window.location.pathname}?${nextParams.toString()}`);
   }
 
   // 基準を選ぶと、その基準にとって自然な向き(既定値)に変えて遷移する
