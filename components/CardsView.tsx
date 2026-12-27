@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getAllCards } from "@/lib/data";
 import { searchCards } from "@/lib/search";
 import { filterCards, parseFilterState } from "@/lib/filter";
@@ -12,21 +11,15 @@ import { SortSelect } from "@/components/SortSelect";
 import { Container } from "@/components/Container";
 import { getLang } from "@/lib/i18n/lang";
 import { getDict } from "@/lib/i18n/dict";
+import type { CardSearchParams } from "@/lib/cardSearchKeys";
 
 // 1ページに表示するカード枚数。3,879枚を一度に全部出すと重いため、ページ分けする。
 const PAGE_SIZE = 60;
 
-// 絞り込み(?type=…)・並び替え・ページ番号付きのURLは、代表を /cards にまとめる
-export const metadata: Metadata = { alternates: { canonical: "/cards" } };
-
-export default async function CardsPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+/** カード一覧の本体。条件無しの静的ページ(/cards)と、条件付きの検索ページの両方で使う */
+export async function CardsView({ params }: { params: CardSearchParams }) {
   const lang = await getLang();
   const t = getDict(lang).cards;
-  const params = await searchParams;
   const query = typeof params.q === "string" ? params.q : "";
   const filters = parseFilterState(params);
   const sortCriterion = parseSortCriterion(params.sort);

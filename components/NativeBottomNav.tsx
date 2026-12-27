@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useAppPathname } from "@/lib/i18n/useAppPathname";
 import { Home, LayoutGrid, PlayingCardsFan, ArrowLeftRight, User } from "lucide-react";
 import { useIsNativeApp } from "@/lib/useIsNativeApp";
 import { useLang } from "@/lib/i18n/LanguageProvider";
@@ -16,7 +16,7 @@ import { getDict } from "@/lib/i18n/dict";
  */
 export function NativeBottomNav() {
   const isNative = useIsNativeApp();
-  const pathname = usePathname();
+  const pathname = useAppPathname();
   const lang = useLang();
   const nav = getDict(lang).nav;
   const auth = getDict(lang).auth;

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { getAllExpansions, getCardsForPack } from "@/lib/data";
 import { PackTile } from "@/components/PackTile";
 import { Container } from "@/components/Container";
@@ -7,17 +6,10 @@ import { getJapaneseSeriesName } from "@/lib/nameJa";
 import { getLang } from "@/lib/i18n/lang";
 import { getDict } from "@/lib/i18n/dict";
 
-export const metadata: Metadata = { alternates: { canonical: "/packs" } };
-
-export default async function PacksPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ dir?: string }>;
-}) {
+/** パック一覧の本体。昇順(/packs)と降順(/packs?dir=desc)の静的ページで共有する */
+export async function PacksView({ direction }: { direction: PackSortDirection }) {
   const lang = await getLang();
   const t = getDict(lang).packs;
-  const { dir } = await searchParams;
-  const direction: PackSortDirection = dir === "desc" ? "desc" : "asc";
 
   // プロモ(pa/pb)は購入できる通常パックではないため、パック一覧には出さない
   const expansions = getAllExpansions()

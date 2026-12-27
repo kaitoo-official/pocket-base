@@ -1,22 +1,20 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useLang } from "@/lib/i18n/LanguageProvider";
 import { LANG_COOKIE_NAME, type Lang } from "@/lib/i18n/langTypes";
 
 /**
- * JA/EN切り替えボタン。押すとCookieに保存してから画面を再描画する。
- * (router.refresh()はページ全体を再読み込みせず、サーバーコンポーネントだけを
- * 新しいCookieの値で再実行するので、体感が速い)
+ * JA/EN切り替えボタン。押すとCookieに保存してからページを読み込み直す。
+ * (言語ごとの静的ページは同じURLで配信しているため、router.refresh()だと
+ * ブラウザ側に残った前の言語のキャッシュが混ざりうる。再読み込みなら確実に切り替わる)
  */
 export function LanguageToggle() {
   const lang = useLang();
-  const router = useRouter();
 
   function setLang(next: Lang) {
     if (next === lang) return;
     document.cookie = `${LANG_COOKIE_NAME}=${next}; path=/; max-age=31536000`;
-    router.refresh();
+    window.location.reload();
   }
 
   return (

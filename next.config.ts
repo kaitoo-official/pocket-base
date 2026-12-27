@@ -1,6 +1,59 @@
 import type { NextConfig } from "next";
+import { CARD_SEARCH_KEYS } from "./lib/cardSearchKeys";
+import { LANG_COOKIE_NAME } from "./lib/i18n/langTypes";
+
+/**
+ * 表示言語の振り分け。利用者に見えるURLは変えずに、Cookieを見て静的ページ
+ * app/[lang]/… へ内部的に書き換える。Vercelのルーティング層で処理されるので関数は動かない。
+ * 上にあるルールほど優先される。
+ */
+function languageRewrites() {
+  const english = { type: "cookie" as const, key: LANG_COOKIE_NAME, value: "en" };
+  const variants = [
+    { lang: "en", has: [english] },
+    { lang: "ja", has: [] },
+  ];
+
+  return variants.flatMap(({ lang, has }) => [
+    // 検索条件が付いた /cards だけは動的ページへ
+    ...CARD_SEARCH_KEYS.map((key) => ({
+      source: "/cards",
+      // value無しで書くと、Vercelでは行き先に?type=$typeのような値の差し込みが付き、
+      // 複数選択(?type=a&type=b)が壊れるおそれがあるため、必ずvalueを指定する
+      has: [...has, { type: "query" as const, key, value: ".+" }],
+      destination: `/${lang}/cards/search`,
+    })),
+    {
+      source: "/packs",
+      has: [...has, { type: "query" as const, key: "dir", value: "desc" }],
+      destination: `/${lang}/packs/desc`,
+    },
+    {
+      source: "/packs/:packId",
+      has: [...has, { type: "query" as const, key: "page", value: "(?<page>\\d{1,3})" }],
+      destination: `/${lang}/packs/:packId/page/:page`,
+    },
+    // それ以外はすべて言語を付けるだけ
+    { source: "/", ...(has.length ? { has } : {}), destination: `/${lang}` },
+    // Vercelは画面内遷移の先読み(RSC)で "/" を内部的に "/index" として扱う。
+    // このルールが無いと下の /:path* に当たって404になる(next startでは再現しない)
+    { source: "/index", ...(has.length ? { has } : {}), destination: `/${lang}` },
+    { source: "/:path*", ...(has.length ? { has } : {}), destination: `/${lang}/:path*` },
+  ]);
+}
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    // afterFiles: public/の画像やsitemap.xmlなど実在するファイルは書き換えない
+    return { beforeFiles: [], afterFiles: languageRewrites(), fallback: [] };
+  },
+  // 内部用の /ja・/en を直接開いた場合は、本来のURLへ戻す(重複ページを作らない)
+  async redirects() {
+    return ["ja", "en"].flatMap((lang) => [
+      { source: `/${lang}`, destination: "/", permanent: false },
+      { source: `/${lang}/:path*`, destination: "/:path*", permanent: false },
+    ]);
+  },
   images: {
     // カード画像・パック画像はGitHub(raw.githubusercontent.com)から配信されているため、
     // このドメインの画像だけをNext.jsのImageコンポーネントで扱えるように許可する。

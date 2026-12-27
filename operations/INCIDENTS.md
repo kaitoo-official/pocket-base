@@ -58,3 +58,7 @@
 - **Prevention**: [[COST_GUARDRAILS.md]]のチェックリストを、動的レンダリング・サーバーサイドFirestoreクエリを追加する前に必ず確認する運用とする
 - **Related Files**: `app/page.tsx`, [`vercel-pause-incident-2026-10-02.md`](../vercel-pause-incident-2026-10-02.md)（当日の詳細記録）
 - **Status**: Resolved（復旧・修正・デプロイ済み。ただし他ページへの同様の見直しは未実施＝FOLLOW-UP）
+- **追記（2026-12-27）**: 上記の`revalidate = 60`は実際には効いていなかった。本番の`/`と`/packs`が
+  `Cache-Control: private, no-cache, no-store` / `X-Vercel-Cache: MISS`であることを確認。原因はレイアウトの
+  `cookies()`読み取り（日本語/英語の切り替え）。言語をURL内部の`[lang]`に移し、`next.config.ts`のrewritesで
+  Cookieに応じて振り分ける形に修正した（[[COST_GUARDRAILS.md]]参照）。本番反映後のヘッダー確認は未実施

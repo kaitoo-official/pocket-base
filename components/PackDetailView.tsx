@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPackById, getCardsForPack } from "@/lib/data";
 import { getPackImageUrl } from "@/lib/getCardImage";
@@ -14,20 +13,8 @@ import { buildReturnPath } from "@/lib/returnPath";
 
 const PAGE_SIZE = 60;
 
-// 正規URLはクエリ無しの /packs/{packId}(絞り込みや並び替え・戻り先のクエリ違いは重複ページ扱いにする)
-export async function generateMetadata({ params }: { params: Promise<{ packId: string }> }): Promise<Metadata> {
-  const { packId } = await params;
-  return { alternates: { canonical: `/packs/${packId}` } };
-}
-
-export default async function PackDetailPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ packId: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const { packId } = await params;
+/** パック詳細の本体。1ページ目と2ページ目以降の静的ページで共有する */
+export async function PackDetailView({ packId, page }: { packId: string; page: number }) {
   const found = getPackById(packId);
 
   if (!found) {
@@ -41,9 +28,8 @@ export default async function PackDetailPage({
   const isOnlyPack = pack.name === "Booster";
   const label = getPackDisplayLabel(pack.name, expansion.id, expansion.name, lang);
 
-  const query = await searchParams;
   const totalPages = Math.max(1, Math.ceil(cards.length / PAGE_SIZE));
-  const requestedPage = Number(query.page) || 1;
+  const requestedPage = page || 1;
   const currentPage = Math.min(Math.max(1, requestedPage), totalPages);
   const start = (currentPage - 1) * PAGE_SIZE;
   const pageCards = cards.slice(start, start + PAGE_SIZE);
@@ -81,7 +67,7 @@ export default async function PackDetailPage({
       <Pager
         currentPage={currentPage}
         totalPages={totalPages}
-        searchParams={query}
+        searchParams={{}}
         basePath={`/packs/${packId}`}
         lang={lang}
       />

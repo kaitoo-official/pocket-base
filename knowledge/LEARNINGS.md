@@ -72,6 +72,12 @@
 
 ---
 
+### L-007: レイアウトで`cookies()`を読むと、配下の全ページが動的レンダリングになる
+- **Evidence**: 2026-12-27、`app/page.tsx`に`revalidate = 60`があるのに本番が`no-store`だった。`npm run build`の出力は全ページ`ƒ`
+- **Cause**: 表示言語の取得でルートレイアウトが`cookies()`を読んでいた
+- **Related Files**: `lib/i18n/lang.ts`, `next.config.ts`, `app/[lang]/layout.tsx`
+- **Action**: 利用者ごとの表示切り替えは、rewrites + `[lang]`のようにURL側へ持たせる。キャッシュの有無はbuild出力と実際のヘッダーで確かめる
+
 ## PROMISING
 
 (現時点で登録なし。今後、十分な検証が無いまま採用した設計判断等があればここに追記する)

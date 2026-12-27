@@ -67,11 +67,24 @@ function getFeaturedPacks(expansions: ReturnType<typeof getAllExpansions>, lang:
     .slice(0, 6);
 }
 
-/** 配列からランダムにcount件選ぶ(Fisher-Yatesで先頭count件だけシャッフルすれば十分) */
-function pickRandom<T>(items: T[], count: number): T[] {
+/**
+ * 配列からcount件を選ぶ。同じ1時間の間は同じ結果になる。
+ * ISRは再生成した内容が前回と同じなら書き込み課金が発生しないため、
+ * 60秒ごとの再生成のたびに並びが変わらないようにしている。
+ */
+function pickHourly<T>(items: T[], count: number): T[] {
+  let seed = Math.floor(Date.now() / 3_600_000);
+  // 種を指定できる簡易な乱数(mulberry32)
+  const random = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
   const pool = [...items];
+  // Fisher-Yatesで先頭count件だけシャッフルすれば十分
   for (let i = 0; i < Math.min(count, pool.length - 1); i++) {
-    const j = i + Math.floor(Math.random() * (pool.length - i));
+    const j = i + Math.floor(random() * (pool.length - i));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
   return pool.slice(0, count);
@@ -85,7 +98,7 @@ export default async function HomePage() {
   const latestExpansion = getLatestExpansion(expansions);
   const featuredPacks = getFeaturedPacks(expansions, lang);
   const latestPackPreviewCards = latestExpansion
-    ? pickRandom(
+    ? pickHourly(
         allCards.filter(
           (c) => c.setCode === latestExpansion.id && PREVIEW_ELIGIBLE_RARITIES.has(c.rarity) && !c.shiny
         ),

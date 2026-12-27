@@ -1,3 +1,4 @@
+import type { CardSearchParams } from "@/lib/cardSearchKeys";
 import type { Card } from "@/types/card";
 import { getPackById } from "@/lib/data";
 import { getEffectiveType, parseRarityFilterValue } from "@/lib/filterOptions";
@@ -30,7 +31,7 @@ function toArray(value: string | string[] | undefined): string[] {
 
 /** URLの検索パラメータ(searchParams)から、フィルター条件を組み立てる */
 export function parseFilterState(
-  params: Record<string, string | string[] | undefined>
+  params: CardSearchParams
 ): FilterState {
   const toSingle = (value: string | string[] | undefined): string | undefined => {
     const v = Array.isArray(value) ? value[0] : value;

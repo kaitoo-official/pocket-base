@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useAppPathname } from "@/lib/i18n/useAppPathname";
 import { ArrowLeftRight, Home, LayoutGrid, PlayingCardsFan } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Container } from "@/components/Container";
@@ -28,7 +28,7 @@ function isActivePath(pathname: string, href: string): boolean {
 
 /** 全ページ共通のヘッダー。アプリ名とページ間の移動リンクを表示する */
 export function SiteHeader() {
-  const pathname = usePathname();
+  const pathname = useAppPathname();
   const lang = useLang();
   const t = getDict(lang).nav;
   const [unreadCount, setUnreadCount] = useState(0);
