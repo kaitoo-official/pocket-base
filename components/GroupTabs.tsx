@@ -17,13 +17,13 @@ export function GroupTabs({ groups }: GroupTabsProps) {
 
   return (
     <div>
-      <div className="mb-2 inline-flex gap-1 rounded-lg border border-line bg-background p-1">
+      <div className="mb-2 inline-flex flex-wrap gap-1 rounded-lg border border-line bg-background p-1">
         {groups.map((group) => (
           <button
             key={group.label}
             type="button"
             onClick={() => setActive(group.label)}
-            className={`cursor-pointer rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+            className={`cursor-pointer whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium transition-colors ${
               active === group.label
                 ? "bg-accent text-background"
                 : "text-muted hover:text-foreground"

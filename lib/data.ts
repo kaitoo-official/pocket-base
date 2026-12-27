@@ -137,7 +137,9 @@ function buildExpansions(): Expansion[] {
   return expansionsData.map((exp) => ({
     id: exp.id,
     name: exp.name,
-    releaseDate: exp.release_date,
+    // アプリ全体で「releaseDateが無い拡張 = プロモ(購入できるパックではない)」と判定している。
+    // データ側は5.7.0からプロモ(pa/pb/pc)にも日付が入るようになったため、ここで空にする
+    releaseDate: exp.id.startsWith("p") ? null : exp.release_date,
     totalCards: exp.total_cards,
     packs: exp.packs.map((pack) => ({
       id: pack.id,
