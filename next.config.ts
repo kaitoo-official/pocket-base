@@ -35,6 +35,9 @@ function languageRewrites() {
     },
     // それ以外はすべて言語を付けるだけ
     { source: "/", ...(has.length ? { has } : {}), destination: `/${lang}` },
+    // Vercelは画面内遷移の先読み(RSC)で "/" を内部的に "/index" として扱う。
+    // このルールが無いと下の /:path* に当たって404になる(next startでは再現しない)
+    { source: "/index", ...(has.length ? { has } : {}), destination: `/${lang}` },
     { source: "/:path*", ...(has.length ? { has } : {}), destination: `/${lang}/:path*` },
   ]);
 }
