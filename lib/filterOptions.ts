@@ -158,17 +158,22 @@ export function getCategoryLabel(category: string, lang: Lang = "ja"): string {
   return labels[category] ?? category;
 }
 
-// シリーズは "a1"→Aシリーズ、"b1"→Bシリーズ、"pa"/"pb"→プロモ、と接頭辞できれいに分かれている
-const SERIES_GROUP_ORDER = ["Aシリーズ", "Bシリーズ", "プロモ"];
+// シリーズは "a1"→Aシリーズ、"b1"→Bシリーズ、"c1"→Cシリーズ、"sp1"→スペシャル、
+// "pa"/"pb"/"pc"→プロモ、と接頭辞できれいに分かれている
+const SERIES_GROUP_ORDER = ["Aシリーズ", "Bシリーズ", "Cシリーズ", "スペシャル", "プロモ"];
 const SERIES_GROUP_LABELS_EN: Record<string, string> = {
   Aシリーズ: "A Series",
   Bシリーズ: "B Series",
+  Cシリーズ: "C Series",
+  スペシャル: "Special",
   プロモ: "Promo",
 };
 
 function getSeriesGroupLabel(expansionId: string): string {
   if (expansionId.startsWith("a")) return "Aシリーズ";
   if (expansionId.startsWith("b")) return "Bシリーズ";
+  if (expansionId.startsWith("c")) return "Cシリーズ";
+  if (expansionId.startsWith("sp")) return "スペシャル";
   return "プロモ";
 }
 

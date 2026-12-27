@@ -85,6 +85,9 @@ export interface PullRateEstimate {
  */
 export function getPullRateEstimates(card: Card): PullRateEstimate[] {
   if (getAcquisitionMethod(card) !== "pack") return [];
+  // スペシャルパック(sp1 はじまりのパートナー)は1パック1枚・週1回開封の別形式で、
+  // 下の5枚パックの確率が当てはまらないため、目安は出さない
+  if (card.setCode.startsWith("sp")) return [];
 
   const rateKey = getRateKey(card.rarity, card.shiny);
   if (!rateKey) return [];
